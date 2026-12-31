@@ -113,7 +113,7 @@ export default function SurveyForm() {
       <div className={css.intro}>
         <div className={css.hero}><Robot /></div>
         <div className={css.introText}>
-          <h1>연수<br />사전 설문</h1>
+          <h1>연수 사전 설문</h1>
           <p>로봇과 AI를 얼마나 접해 보셨는지 알려 주세요. 연수에 참고하겠습니다.</p>
           <ul className={css.facts}>
             <li><b>약 3분</b>11문항, 3단계</li>
