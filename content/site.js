@@ -24,7 +24,8 @@ export const NAV = [
     { label: "휴머노이드 로봇", href: "/simulation/humanoid" },
   ] },
   { label: "다가올 미래", href: "/future/challenges", base: "/future", children: [
-    { label: "극복할 과제", href: "/future/challenges" },
+    { label: "기술적 난제", href: "/future/challenges" },
+    { label: "로봇화의 명암", href: "/future/impact" },
     { label: "꿈꾸는 미래", href: "/future/dream" },
   ] },
   { label: "자료실", href: "/resources/books", base: "/resources", children: [

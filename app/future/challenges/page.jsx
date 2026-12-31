@@ -1,6 +1,6 @@
 import PageHead from "@/components/PageHead";
-export const metadata = { title: "극복할 과제" };
+export const metadata = { title: "기술적 난제" };
 // 내용은 PageHead 아래에 추가합니다.
 export default function Page() {
-  return <div style={{ minHeight: "62vh" }}><PageHead title="극복할 과제">내용을 준비하고 있습니다.</PageHead></div>;
+  return <div style={{ minHeight: "62vh" }}><PageHead title="기술적 난제">내용을 준비하고 있습니다.</PageHead></div>;
 }
