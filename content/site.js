@@ -23,6 +23,7 @@ export const NAV = [
     { label: "4족 보행로봇", href: "/simulation/quadruped" },
     { label: "휴머노이드 로봇", href: "/simulation/humanoid" },
   ] },
+  { label: "다가올 미래", href: "/future" },
   { label: "자료실", href: "/resources/books", base: "/resources", children: [
     { label: "교재, 강의", href: "/resources/books" },
     { label: "소프트웨어, 시뮬레이터", href: "/resources/software" },
