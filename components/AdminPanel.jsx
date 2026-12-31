@@ -125,7 +125,7 @@ function Dashboard({ email }) {
     <div className={`${css.page} ${css.widePage}`}>
       <header className={css.bar}>
         <div>
-          <h1>로봇 교육 사전 설문</h1>
+          <h1>연수 사전 설문</h1>
           <p className={css.hint}>{email}</p>
         </div>
         <div className={css.barSide}>

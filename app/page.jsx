@@ -38,6 +38,6 @@ export default function Home() {
       <h2>어떤 기술로 움직일까요</h2>
       <ul className="rows">{tech.map((c, i) => <li key={c.href}><Link href={c.href}><b>{c.label}</b><span>{["손끝을 원하는 곳으로 보내는 계산", "프로펠러 네 개로 균형 잡기와 군집비행", "카메라로 길을 읽고 운전하는 방법", "다리 하나에 모터 세 개, 모두 열두 개", "두 발로 걷기, 배우기, 그리고 손"][i]}</span></Link></li>)}</ul>
     </section>
-    <section className="band yellow"><div className="wrap"><h2>로봇 교육을 앞두고 계신가요?</h2><Link className="btn dark" href="/survey">사전 설문 참여</Link></div></section>
+    <section className="band yellow"><div className="wrap"><h2>연수를 앞두고 계신가요?</h2><Link className="btn dark" href="/survey">사전 설문 참여</Link></div></section>
   </>);
 }

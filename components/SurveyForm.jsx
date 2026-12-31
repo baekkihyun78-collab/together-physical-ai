@@ -91,7 +91,7 @@ export default function SurveyForm() {
       <div className={css.notice}>
         <Robot wave />
         <h1 ref={heading} tabIndex={-1}>고맙습니다!</h1>
-        <p>답변을 참고해 수업을 준비하겠습니다. 교육에서 만나요.</p>
+        <p>답변을 연수에 참고하겠습니다. 연수에서 만나요.</p>
       </div>
     );
   if (state === "before" || state === "closed" || state === "error")

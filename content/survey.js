@@ -15,7 +15,7 @@ export const SECTIONS = [
   {
     id: "knowledge",
     title: "로봇 배경지식",
-    lead: "몰라도 괜찮습니다. 수업 난이도를 맞추기 위한 질문입니다.",
+    lead: "몰라도 괜찮습니다. 연수에 참고하기 위한 질문입니다.",
     questions: [
       {
         id: "pai", no: "1", type: "single", short: "피지컬 AI 인지", title: "‘피지컬 AI’라는 말을 얼마나 알고 계신가요?",
@@ -124,7 +124,7 @@ export const SECTIONS = [
       },
       {
         id: "wish", no: "11", type: "text", short: "배우고 싶은 것·걱정되는 점", max: 1000,
-        title: "이 교육에서 꼭 배우고 싶은 것이나 걱정되는 점이 있나요?",
+        title: "이 연수에서 꼭 배우고 싶은 것이나 걱정되는 점이 있나요?",
         placeholder: "자유롭게 적어 주세요. 이름이나 연락처는 적지 마세요.",
       },
     ],

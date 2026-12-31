@@ -97,7 +97,7 @@ export default function Charts({ rows }) {
         <div><dt>유료 AI 사용</dt><dd>{share("paid", ["yes"])}<small>%</small></dd></div>
       </dl>
       <div className={css.cards}>
-        <Card wide title="수강생 수준" note="1번(피지컬 AI), 3번(로봇 구조), 4번(코딩) 답을 1~4점으로 바꿔 평균을 낸 결과입니다.">
+        <Card wide title="연수생 수준" note="1번(피지컬 AI), 3번(로봇 구조), 4번(코딩) 답을 1~4점으로 바꿔 평균을 낸 결과입니다.">
           <Bars total={groups.filter(Boolean).length}
             data={GROUPS.map((g) => ({ t: g.t, sub: g.rule, n: groups.filter((x) => x === g.v).length }))} />
         </Card>
