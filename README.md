@@ -35,14 +35,19 @@ Next.js로 만든 웹사이트입니다. 메뉴와 내용은 `메뉴구성.xlsx`
 - Vercel 환경변수: `NEXT_PUBLIC_SITE_URL`(실제 주소), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. LLM을 쓰면 `ANTHROPIC_API_KEY`도 넣습니다. 값을 바꾼 뒤에는 다시 배포해야 반영됩니다.
 - Supabase 값이 없으면 설문과 관리자 페이지는 준비 중 화면으로 나옵니다.
 
-## 설문 데이터베이스(Supabase)
+## 설문과 관리자 페이지(Supabase)
 
-1. `supabase/migrations`의 SQL을 이름 순서대로 Supabase의 SQL Editor에서 실행합니다.
+`/survey`는 로봇 교육 사전 설문(11문항, 3단계)이고, `/admin`에서 그래프, 응답 목록, 접수 기간 설정, CSV 내려받기를 할 수 있습니다.
+문항의 문구나 보기를 바꾸면 설문, 그래프, CSV에 함께 반영됩니다. 응답을 받기 시작한 뒤에는 `id`와 `v` 값을 바꾸지 마세요.
+
+지금 쓰는 Supabase 프로젝트(`survey-site`)에는 테이블과 관리자 계정이 이미 있으므로 **아래 SQL을 다시 실행하지 않습니다.** 새 프로젝트로 옮길 때만 다음 순서로 준비하세요.
+
+1. `supabase/migrations`의 SQL을 Supabase의 SQL Editor에서 실행합니다.
 2. Authentication의 Users에서 관리자 계정을 만듭니다.
 3. SQL Editor에서 아래를 실행해 관리자 명단에 넣습니다. 이메일은 실제 주소로 바꾸세요.
 
 ```sql
-insert into public.admins (user_id) select id from auth.users where email = '관리자 이메일';
+insert into public.survey_admins (user_id) select id from auth.users where email = '관리자 이메일';
 ```
 
-설문은 누구나 보낼 수 있고, 결과는 관리자 명단에 있는 계정만 볼 수 있습니다. 한 사람이 여러 번 보내는 것은 막지 않습니다.
+방문자는 접수 중일 때 보내기만 할 수 있고, 조회와 삭제, 접수 설정은 관리자 명단에 있는 계정만 할 수 있습니다. 한 사람이 여러 번 보내는 것은 막지 않습니다.

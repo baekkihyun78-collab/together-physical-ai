@@ -1,0 +1,156 @@
+/* 설문(/survey)과 관리자(/admin) 화면에만 쓰는 모양. 색은 홈페이지 색(app/globals.css)을 따릅니다. */
+.root {
+  --surface: var(--deep);
+  --muted: var(--soft);
+  --hairline: var(--line);
+  --edge: #7587b8;
+  --box: var(--up);
+  --panel: #d3dcf3;
+  --accent: var(--yellow);
+  --on-accent: var(--ink);
+  --tint: #33395a;
+  --error: var(--coral);
+  --ok: var(--mint);
+  --barfill: var(--sky);
+  padding-block: 3rem 6rem;
+  line-height: 1.6;
+
+  h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  h1:focus { outline: none; }
+  h2 { font-size: 1.35rem; line-height: 1.3; }
+  ul, ol { list-style: none; }
+  small { font-weight: 400; }
+  details { margin: 0; padding: 0; border: 0; }
+
+  .page { max-width: 40rem; margin: 0 auto; }
+  .lead { margin-top: 0.25rem; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 0.875rem; }
+  .optional { color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+  .error { color: var(--error); font-weight: 600; }
+  .success { color: var(--ok); font-weight: 600; }
+  .error:not(:empty), .success:not(:empty) { margin-bottom: 0.75rem; }
+
+  /* 소개·안내 */
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: center; }
+  .hero { display: grid; place-items: center; min-height: 26rem; padding: 2rem; border-radius: 18px; background: var(--panel); }
+  .robot { display: block; width: min(100%, 24rem); height: auto; }
+  .intro h1 { font-size: clamp(2.75rem, 6vw, 4.25rem); line-height: 1.1; }
+  .intro p { margin-top: 1rem; color: var(--muted); font-size: 1.2rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 1.75rem 0; font-size: 0.875rem; color: var(--muted); }
+  .facts b { display: block; font-size: 1.125rem; color: var(--text); }
+  .notice { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
+  .notice .robot { max-width: 20rem; margin-bottom: 1rem; padding: 1.5rem; border-radius: 18px; background: var(--panel); }
+  .notice p { text-wrap: balance; color: var(--muted); }
+  .notice .primary { max-width: 14rem; }
+  @media (max-width: 800px) {
+    .intro { grid-template-columns: 1fr; }
+    .hero { min-height: 0; padding: 1rem; }
+    .hero .robot { max-width: 16rem; }
+  }
+  .arm { transform-origin: 120px 152px; }
+  .wave .hand { transform-origin: 212px 54px; animation: wave 0.9s ease-in-out 3 alternate; }
+
+  /* 문항 */
+  .progress { display: grid; grid-auto-flow: column; gap: 0.375rem; margin-bottom: 0.75rem; }
+  .progress span { height: 0.375rem; border-radius: 1rem; background: var(--hairline); }
+  .progress .on { background: var(--accent); }
+  form { margin-top: 1.75rem; }
+  .field { margin: 0 0 2.25rem; padding: 0; border: 0; min-width: 0; scroll-margin-top: 1rem; }
+  .field > label, legend { display: block; margin-bottom: 0.75rem; padding: 0; font: 650 1.125rem/1.45 "Pretendard Variable", Pretendard, sans-serif; }
+  .count { margin-top: 0.375rem; text-align: right; }
+  /* 16px보다 작으면 아이폰에서 입력할 때 화면이 확대됩니다. */
+  input:not([type="radio"], [type="checkbox"]), select, textarea {
+    display: block; width: 100%; min-height: 3rem; padding: 0.625rem 0.75rem; border: 1px solid var(--edge);
+    border-radius: 14px; background: var(--surface); color: inherit; font: inherit;
+  }
+  textarea { resize: vertical; }
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+  input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+
+  .options { display: grid; gap: 0.5rem; }
+  .options label { display: flex; align-items: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.5rem 1rem; border: 1px solid var(--edge); border-radius: 0.625rem; cursor: pointer; }
+  .options label:has(:checked) { border-color: var(--accent); background: var(--tint); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; }
+  .options label:has(:disabled) { opacity: 0.5; cursor: default; }
+  .options input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+
+  .other { margin-top: 0.5rem; }
+
+  button { min-height: 2.75rem; padding: 0 1.125rem; border: 2px solid var(--hairline); border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  button.primary { width: 100%; min-height: 3.25rem; border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  button.danger { border-color: var(--error); color: var(--error); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 0.625rem; }
+  .nav button { min-height: 3.25rem; }
+
+  /* 관리자 */
+  .widePage { max-width: 72rem; }
+  .widePage h1 { font-size: 1.5rem; }
+  .bar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; }
+  .barSide { display: flex; align-items: center; gap: 0.75rem; }
+  .badge { position: static; padding: 0.125rem 0.75rem; border-radius: 1rem; background: var(--box); font-size: 0.875rem; font-weight: 650; }
+  .badge.open { color: var(--ok); }
+  .badge.open::before { content: "● "; }
+  .tabs { display: flex; gap: 0.25rem; margin: 1.25rem 0 1rem; border-bottom: 1px solid var(--hairline); }
+  .tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); }
+  .tabs [aria-pressed="true"] { border-color: var(--accent); color: var(--text); }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.625rem; }
+  .filters label { color: var(--muted); font-size: 0.875rem; }
+  .filters :is(input, select) { min-height: 2.75rem; margin-top: 0.125rem; color: var(--text); font-size: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+  .actions p { margin-right: auto; }
+  .empty { padding: 2.5rem 0; color: var(--muted); }
+  .more { width: 100%; margin-top: 0.75rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1px; margin-bottom: 1rem; border-radius: 0.75rem; overflow: hidden; background: var(--hairline); }
+  .stats div { padding: 0.875rem 1rem; background: var(--box); }
+  .stats dt { color: var(--muted); font-size: 0.875rem; }
+  .stats dd { font-size: 1.875rem; font-weight: 700; line-height: 1.3; }
+  .stats small { color: var(--muted); font-size: 0.9375rem; }
+  .cards { display: grid; gap: 1rem; }
+  .card { min-width: 0; padding: 1.125rem; border: 1px solid var(--hairline); border-radius: 0.75rem; }
+  @media (min-width: 800px) { .cards { grid-template-columns: 1fr 1fr; } .card.wide { grid-column: 1 / -1; } }
+  .bars { display: grid; gap: 0.625rem; margin-top: 0.75rem; }
+  .bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.125rem 0.75rem; font-size: 0.9375rem; }
+  .bars .name small { margin-left: 0.5rem; color: var(--muted); }
+  .bars .value { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bars .value b { color: var(--text); }
+  .track { grid-column: 1 / -1; grid-row: 2; height: 0.625rem; border-radius: 0 4px 4px 0; background: var(--box); }
+  .track i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--barfill); }
+  .others { margin-top: 0.75rem; }
+  .daily { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 2px; align-items: end; min-height: 9rem; margin-top: 0.5rem; text-align: center; font-size: 0.75rem; }
+  .daily div { display: grid; }
+  .daily i { max-width: 1.5rem; width: 100%; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--barfill); }
+  .daily span { padding-top: 0.25rem; border-top: 1px solid var(--edge); color: var(--muted); white-space: nowrap; }
+  @media (max-width: 600px) { .daily div:nth-child(odd) span { color: transparent; } }
+
+  .selectBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .selectBar label { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer; }
+  .responses li { display: flex; gap: 0.75rem; padding: 0.875rem 0; border-top: 1px solid var(--hairline); }
+  .responses li > input { flex: none; margin-top: 0.125rem; }
+  .responses details { flex: 1; min-width: 0; }
+  summary { color: inherit; font-weight: 400; display: flex; flex-wrap: wrap; gap: 0 0.875rem; cursor: pointer; border-radius: 4px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span, summary time { color: var(--muted); }
+  summary time { margin-left: auto; font-size: 0.875rem; }
+  summary em { flex-basis: 100%; font-style: normal; white-space: pre-wrap; }
+  .detail { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--box); font-size: 0.9375rem; }
+  .detail div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.25rem 0; }
+  .detail dt { color: var(--muted); }
+  .detail dd { white-space: pre-wrap; }
+  @media (max-width: 600px) { .detail div { grid-template-columns: 1fr; gap: 0; } }
+
+  .settings { max-width: 28rem; margin-top: 1rem; }
+  .settings .field { margin-bottom: 1.25rem; }
+  .settings .field > label { font-size: 1rem; margin-bottom: 0.375rem; }
+  .switch { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.5rem; padding: 1rem; border-radius: 0.75rem; background: var(--box); cursor: pointer; }
+  .switch input { width: 1.5rem; height: 1.5rem; }
+  .switch small { display: block; color: var(--muted); }
+  .settings .hint { margin-bottom: 1rem; }
+
+  dialog { max-width: min(26rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: 0.875rem; background: var(--surface); color: inherit; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+  dialog p { margin: 0.5rem 0 1.25rem; color: var(--muted); }
+  dialog .nav { grid-template-columns: 1fr 1fr; }
+  @media (prefers-reduced-motion: reduce) { .hand { animation: none !important; } }
+}
+@keyframes wave { from { transform: rotate(0); } to { transform: rotate(-24deg); } }

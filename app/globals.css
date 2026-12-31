@@ -264,13 +264,3 @@ input[type=range]{width:100%;min-width:0;height:28px;margin:0;accent-color:var(-
 .foot li a{display:inline-block;padding:.15rem 0;color:var(--soft);text-decoration:none}
 .foot a:hover{text-decoration:underline}
 .foot .small a{margin-left:1rem;color:var(--soft)}
-
-.survey{display:grid;gap:2.2rem;max-width:46rem;justify-items:start}
-.survey>div,.survey>fieldset{width:100%}
-.survey .q{display:block;margin-bottom:.6rem;font:400 1.25rem/1.3 var(--display)}
-.survey .check{min-height:42px;cursor:pointer}
-.survey textarea,.login input{width:100%;padding:.8rem 1.1rem;border:0;border-radius:14px;background:var(--text);color:var(--ink);font:500 1.05rem/1.6 inherit;font-family:inherit}
-.login{max-width:26rem;gap:1.4rem}
-.error{color:var(--coral);font-weight:600}
-.results{display:grid;gap:3rem;margin-top:2rem;max-width:46rem}
-.said{white-space:pre-wrap}
