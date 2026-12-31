@@ -123,6 +123,11 @@ export default function SurveyForm() {
           <button className={css.primary} disabled={state === "loading"} onClick={() => setStep(0)}>
             {state === "loading" ? "불러오는 중…" : "시작하기"}
           </button>
+          <div className={css.qr}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/survey-qr.svg" alt="설문조사 페이지로 연결되는 QR코드" width="192" height="192" />
+            <p><b>휴대폰으로 참여하기</b>카메라로 QR코드를 비추면 설문조사 페이지가 열립니다.</p>
+          </div>
         </div>
       </div>
     );
